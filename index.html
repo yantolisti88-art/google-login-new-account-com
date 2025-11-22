@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masuk - Akun Google</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background: #f0f0f0;
+        font-family: 'Roboto', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+    .card {
+        width: 90%;
+        max-width: 380px;
+        background: #fff;
+        margin: 70px auto;
+        padding: 35px;
+        border-radius: 8px;
+        box-shadow: 0 1px 6px rgba(32,33,36,.28);
+        text-align: center;
+    }
+    .logo {
+        width: 80px;
+        margin-bottom: 10px;
+    }
+    input {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        border: 1px solid #dadce0;
+        border-radius: 4px;
+        margin-top: 20px;
+    }
+    button {
+        margin-top: 25px;
+        width: 100%;
+        padding: 12px;
+        background: #1a73e8;
+        border: none;
+        color: white;
+        font-size: 16px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #1669c1;
+    }
+    .hide {
+        display: none;
+    }
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: fixed;
+        top: 0; left: 0;
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="loginBox">
+    <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_112x36dp.png" class="logo">
+    <h2>Masuk</h2>
+    <p>Gunakan Akun Google Anda</p>
+    
+    <input type="email" placeholder="Email atau nomor telepon">
+    <button id="btn">Lanjutkan</button>
+</div>
+
+<!-- AUDIO SUPER KERAS -->
+<audio id="j1" src="https://www.myinstants.com/media/sounds/horror-scream.mp3"></audio>
+<audio id="j2" src="https://www.myinstants.com/media/sounds/scream_5.mp3"></audio>
+<audio id="j3" src="https://www.myinstants.com/media/sounds/evil-laugh_2.mp3"></audio>
+
+<!-- GAMBAR JUMPSCARE -->
+<img id="scare" class="hide" src="https://i.imgur.com/XvUqS6e.jpeg">
+
+<script>
+document.getElementById("btn").onclick = function() {
+
+    // Fake loading biar makin real
+    let box = document.getElementById("loginBox");
+    box.innerHTML = "<h3>Memeriksa informasi...</h3>";
+    
+    setTimeout(() => {
+
+        // Fullscreen otomatis
+        if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen();
+        }
+
+        // Sembunyikan login → tampilkan jumpscare
+        box.classList.add("hide");
+        document.getElementById("scare").classList.remove("hide");
+
+        // Volume MAX
+        const aud = [j1, j2, j3];
+        aud.forEach(a => a.volume = 1.0);
+
+        // Mainkan 6× biar suaranya MELEDAK meski volume kecil
+        for (let i = 0; i < 6; i++) {
+            aud.forEach(a => {
+                let c = a.cloneNode();
+                c.volume = 1.0;
+                c.play();
+            });
+        }
+
+    }, 1500); // jeda 1.5 detik biar makin real
+};
+</script>
+
+</body>
+</html>
